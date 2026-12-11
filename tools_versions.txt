@@ -1,0 +1,7 @@
+# tools_versions.txt (generated 2026-12-11T13:32:22+07:00)
+Linux 6.18.44-fc-v1523
+Python 3.13.18
+numpy 2.5.3
+matplotlib 3.11.2
+** ngspice-42 : Circuit level simulation program
+pandoc 3.1.3

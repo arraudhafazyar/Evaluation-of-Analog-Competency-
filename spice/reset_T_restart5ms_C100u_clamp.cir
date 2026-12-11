@@ -1,0 +1,17 @@
+* AEIDC-FZ-01 reset RC  T_restart5ms  C=100u  clamp
+* Teaching model, 5 V rail, not a silicon/pin model.
+VDD vdd 0 PWL(0 0 1m 5 0.201 5 0.201100 0 0.206100 0 0.207100 5)
+C1 vdd rst 100u
+R1 rst 0 10k
+D1 0 rst DCLAMP
+.model DCLAMP D(IS=1e-12 N=1 RS=0.1)
+.options reltol=1e-6 abstol=1e-12 vntol=1e-7
+.tran 2u 1.8 0 20u
+.control
+set wr_singlescale
+set wr_vecnames
+run
+wrdata ../raw/T_restart5ms_C100u_clamp.csv v(vdd) v(rst)
+quit
+.endc
+.end

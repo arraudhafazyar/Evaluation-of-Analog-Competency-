@@ -1,0 +1,16 @@
+* AEIDC-FZ-01 ADC acquisition  Rs=10k  Vin=1.45  Cs=10p
+* Source (ideal) -> Rsource -> Ron (switch closed at t=0) -> Cs (pre-charged 0.5 V)
+VIN src 0 DC 1.45
+RS src sw 10k
+RON sw cs 200
+CS cs 0 10p IC=0.5
+.options reltol=1e-7 abstol=1e-15 vntol=1e-9
+.tran 0.1n 1.2u 0 0.1n uic
+.control
+set wr_singlescale
+set wr_vecnames
+run
+wrdata ../raw/adc_Rs10k_Cs10p_Vin1.45.csv v(cs)
+quit
+.endc
+.end
